@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psicólogo Cláudio Rogério | Psicologia Clínica em Goiânia</title>
+<meta name="description" content="Cláudio Rogério – Psicólogo Clínico (CRP 09/3580), especialista em Psicopatologia, palestrante e implementador da NR-1. Atendimento em Goiânia - GO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#0b0b0b;
+    --preto2:#e9e4d8;
+    --preto3:#1c1c1c;
+    --dourado:#c9a24d;
+    --dourado-claro:#e6c77a;
+    --dourado-escuro:#9c7a2e;
+    --texto:#e9e4d8;
+    --texto-suave:#a9a397;
+    --grad:linear-gradient(135deg,#9c7a2e 0%,#e6c77a 50%,#c9a24d 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',sans-serif;background:var(--preto);color:var(--texto);line-height:1.7;font-weight:300}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{width:min(1150px,92%);margin:0 auto}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.2}
+  .ouro{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rotulo{display:inline-block;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--dourado);margin-bottom:14px;font-weight:500}
+  .titulo-secao{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:18px}
+  .sub-secao{color:var(--texto-suave);max-width:680px;margin:0 auto}
+  .centro{text-align:center}
+  section{padding:100px 0}
+  .divisor{width:70px;height:2px;background:var(--grad);margin:22px auto}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 34px;border-radius:50px;font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;transition:.3s;cursor:pointer;border:none}
+  .btn-ouro{background:var(--grad);color:#111;box-shadow:0 8px 30px rgba(201,162,77,.25)}
+  .btn-ouro:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,162,77,.4)}
+  .btn-linha{border:1px solid var(--dourado);color:var(--dourado)}
+  .btn-linha:hover{background:var(--dourado);color:#111}
+  .btn svg{width:18px;height:18px}
+
+  /* Topo */
+  .barra-topo{background:var(--preto2);border-bottom:1px solid rgba(201,162,77,.15);font-size:.8rem;color:var(--texto-suave)}
+  .barra-topo .container{display:flex;justify-content:space-between;align-items:center;padding:8px 0;gap:10px;flex-wrap:wrap}
+  .barra-topo a:hover{color:var(--dourado)}
+  .barra-topo .icones{display:flex;gap:16px;align-items:center}
+  .barra-topo svg{width:16px;height:16px;fill:var(--dourado)}
+
+  header{position:sticky;top:0;z-index:100;background:rgba(11,11,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,77,.12)}
+  header .container{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-icone{width:46px;height:46px;border:1.5px solid var(--dourado);border-radius:50%;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--dourado);font-weight:700}
+  .logo-texto strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:#fff;line-height:1}
+  .logo-texto span{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado)}
+  nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  nav a{font-size:.85rem;font-weight:500;letter-spacing:.05em;position:relative;transition:.3s}
+  nav a:not(.btn)::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--dourado);transition:.3s}
+  nav a:not(.btn):hover{color:var(--dourado)}
+  nav a:not(.btn):hover::after{width:100%}
+  nav .btn{padding:10px 22px;font-size:.75rem}
+  .menu-btn{display:none;background:none;border:none;cursor:pointer}
+  .menu-btn span{display:block;width:26px;height:2px;background:var(--dourado);margin:6px 0;transition:.3s}
+
+  /* Hero */
+  .hero{position:relative;padding:110px 0 120px;overflow:hidden;
+    background:radial-gradient(ellipse at 80% 20%,rgba(201,162,77,.12),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(201,162,77,.07),transparent 50%),var(--preto)}
+  .hero .container{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .hero h1{font-size:clamp(2.5rem,5.2vw,4.1rem);margin-bottom:22px;color:#fff}
+  .hero p.lead{font-size:1.08rem;color:var(--texto-suave);margin-bottom:14px;max-width:560px}
+  .hero p.lead strong{color:var(--texto);font-weight:500}
+  .crp{display:inline-flex;align-items:center;gap:10px;margin:14px 0 34px;padding:8px 18px;border:1px solid rgba(201,162,77,.35);border-radius:40px;font-size:.82rem;color:var(--dourado-claro)}
+  .hero-botoes{display:flex;gap:16px;flex-wrap:wrap}
+  .hero-foto{position:relative;aspect-ratio:4/5;border-radius:200px 200px 20px 20px;background:linear-gradient(160deg,#1e1e1e,#0f0f0f);border:1px solid rgba(201,162,77,.35);display:grid;place-items:center;overflow:hidden}
+  .hero-foto::before{content:'';position:absolute;inset:14px;border-radius:190px 190px 14px 14px;border:1px solid rgba(201,162,77,.18)}
+  .hero-foto .mono{font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:700}
+  .hero-foto small{position:absolute;bottom:28px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--texto-suave)}
+  .hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .selo{position:absolute;left:-30px;bottom:60px;background:var(--preto2);border:1px solid var(--dourado);padding:16px 20px;border-radius:14px;box-shadow:0 15px 40px rgba(0,0,0,.5)}
+  .selo strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--dourado)}
+  .selo span{font-size:.75rem;color:var(--texto-suave)}
+  .hero-wrap-foto{position:relative}
+
+  /* Faixa */
+  .faixa{background:var(--preto2);border-top:1px solid rgba(201,162,77,.15);border-bottom:1px solid rgba(201,162,77,.15);padding:34px 0}
+  .faixa .container{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .faixa .item strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--dourado-claro);font-weight:600}
+  .faixa .item span{font-size:.8rem;color:var(--texto-suave)}
+
+  /* Especialidades */
+  .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+  .card{background:var(--preto2);border:1px solid rgba(201,162,77,.14);border-radius:18px;padding:38px 30px;transition:.35s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:.4s}
+  .card:hover{transform:translateY(-8px);border-color:rgba(201,162,77,.45);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .card:hover::before{transform:scaleX(1)}
+  .card .ic{width:58px;height:58px;border-radius:14px;background:rgba(201,162,77,.1);display:grid;place-items:center;margin-bottom:22px}
+  .card .ic svg{width:28px;height:28px;stroke:var(--dourado);fill:none;stroke-width:1.6}
+  .card h3{font-size:1.55rem;color:#fff;margin-bottom:12px}
+  .card p{font-size:.92rem;color:var(--texto-suave);flex:1;margin-bottom:22px}
+  .card a{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dourado);display:inline-flex;gap:8px;align-items:center}
+  .card a:hover{gap:14px}
+
+  /* Pilares */
+  .pilares{background:linear-gradient(180deg,var(--preto2),var(--preto))}
+  .pilares .grade{grid-template-columns:repeat(3,1fr)}
+  .pilar{text-align:center;padding:20px}
+  .pilar .num{font-family:'Cormorant Garamond',serif;font-size:3.4rem;font-weight:700;line-height:1}
+  .pilar h3{font-size:1.6rem;color:#fff;margin:12px 0}
+  .pilar p{color:var(--texto-suave);font-size:.93rem}
+
+  /* Sobre */
+  .sobre .container{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+  .sobre-visual{position:relative;aspect-ratio:1;border-radius:20px;background:var(--preto2);border:1px solid rgba(201,162,77,.25);display:grid;place-items:center;overflow:hidden}
+  .sobre-visual::after{content:'';position:absolute;inset:-1px;background:radial-gradient(circle at 30% 30%,rgba(201,162,77,.18),transparent 60%)}
+  .sobre-visual blockquote{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-style:italic;text-align:center;padding:40px;color:var(--texto)}
+  .sobre-visual blockquote::before{content:'“';display:block;font-size:5rem;line-height:.6;color:var(--dourado);margin-bottom:10px}
+  .sobre p{color:var(--texto-suave);margin-bottom:16px}
+  .sobre p strong{color:var(--texto);font-weight:500}
+  .lista-formacao{list-style:none;margin:26px 0 34px}
+  .lista-formacao li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid rgba(255,255,255,.06);font-size:.95rem}
+  .lista-formacao li::before{content:'';position:absolute;left:0;top:50%;width:18px;height:18px;transform:translateY(-50%) rotate(45deg);border:1.5px solid var(--dourado)}
+
+  /* NR-1 */
+  .nr1{background:var(--preto2);position:relative;overflow:hidden}
+  .nr1::before{content:'NR-1';position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-family:'Cormorant Garamond',serif;font-size:18rem;font-weight:700;color:rgba(201,162,77,.04);pointer-events:none}
+  .nr1 .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
+  .nr1 p{color:var(--texto-suave);margin-bottom:16px}
+  .nr1-lista{display:grid;gap:16px}
+  .nr1-item{display:flex;gap:18px;align-items:flex-start;background:var(--preto);border:1px solid rgba(201,162,77,.15);padding:20px 22px;border-radius:14px}
+  .nr1-item .chk{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#111;font-weight:700;font-size:.9rem}
+  .nr1-item h4{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:#fff;font-weight:600}
+  .nr1-item p{margin:0;font-size:.88rem}
+
+  /* Contato */
+  .contato .container{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:stretch}
+  .info-lista{display:grid;gap:18px;margin:30px 0 36px}
+  .info{display:flex;gap:18px;align-items:flex-start}
+  .info .ic{flex-shrink:0;width:50px;height:50px;border-radius:50%;border:1px solid var(--dourado);display:grid;place-items:center}
+  .info .ic svg{width:22px;height:22px;stroke:var(--dourado);fill:none;stroke-width:1.6}
+  .info small{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dourado)}
+  .info span,.info a{font-size:1rem;color:var(--texto)}
+  .info a:hover{color:var(--dourado)}
+  .mapa{border-radius:20px;overflow:hidden;border:1px solid rgba(201,162,77,.25);min-height:380px}
+  .mapa iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+
+  /* CTA final */
+  .cta-final{text-align:center;background:radial-gradient(ellipse at center,rgba(201,162,77,.15),transparent 65%),var(--preto)}
+  .cta-final h2{font-size:clamp(2rem,4.5vw,3.2rem);max-width:780px;margin:0 auto 20px}
+  .cta-final p{color:var(--texto-suave);max-width:600px;margin:0 auto 36px}
+
+  footer{background:#070707;border-top:1px solid rgba(201,162,77,.15);padding:40px 0;font-size:.82rem;color:var(--texto-suave)}
+  footer .container{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  footer .redes{display:flex;gap:12px}
+  footer .redes a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,162,77,.4);display:grid;place-items:center;transition:.3s}
+  footer .redes a:hover{background:var(--dourado)}
+  footer .redes a:hover svg{fill:#111}
+  footer .redes svg{width:18px;height:18px;fill:var(--dourado)}
+
+  /* WhatsApp flutuante */
+  .wpp{position:fixed;right:24px;bottom:24px;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:200;box-shadow:0 10px 30px rgba(37,211,102,.4);animation:pulso 2.2s infinite}
+  .wpp svg{width:32px;height:32px;fill:#fff}
+  @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  /* Animação de entrada */
+  .revelar{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+  .revelar.visivel{opacity:1;transform:none}
+
+  /* Responsivo */
+  @media(max-width:980px){
+    .hero .container,.sobre .container,.nr1 .container,.contato .container{grid-template-columns:1fr}
+    .hero-wrap-foto{max-width:380px;margin:0 auto}
+    .grade,.pilares .grade{grid-template-columns:1fr 1fr}
+    .faixa .container{grid-template-columns:1fr 1fr}
+    .selo{left:-10px}
+  }
+  @media(max-width:820px){
+    .menu-btn{display:block}
+    nav ul{position:fixed;top:0;right:-100%;height:100vh;width:78%;max-width:320px;background:var(--preto2);flex-direction:column;justify-content:center;gap:34px;transition:.4s;border-left:1px solid rgba(201,162,77,.25)}
+    nav ul.aberto{right:0}
+    .menu-btn{position:relative;z-index:300}
+    .menu-btn.ativo span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+    .menu-btn.ativo span:nth-child(2){opacity:0}
+    .menu-btn.ativo span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  }
+  @media(max-width:640px){
+    section{padding:75px 0}
+    .grade,.pilares .grade{grid-template-columns:1fr}
+    .barra-topo .end{display:none}
+    .hero{padding:70px 0 80px}
+    .hero-botoes .btn{width:100%;justify-content:center}
+    footer .container{flex-direction:column;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- Barra superior -->
+<div class="barra-topo">
+  <div class="container">
+    <span class="end">📍 R. 3, 54 - St. Oeste, Goiânia - GO</span>
+    <div class="icones">
+      <span>Seg a Sex · 8h às 20h</span>
+      <a href="https://www.instagram.com/psicologoclaudiorogerio/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.7.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.7.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.7 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.3 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      <a href="https://wa.me/5562983219007" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.4z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- Cabeçalho -->
+<header>
+  <div class="container">
+    <a href="#inicio" class="logo">
+      <div class="logo-icone">CR</div>
+      <div class="logo-texto"><strong>Cláudio Rogério</strong><span>Psicólogo · CRP 09/3580</span></div>
+    </a>
+    <nav>
+      <button class="menu-btn" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#sobre">Sobre mim</a></li>
+        <li><a href="#nr1">NR-1</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="https://wa.me/5562983219007?text=Ol%C3%A1%2C%20Cl%C3%A1udio!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-ouro">Agendar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="revelar">
+      <span class="rotulo">Psicologia Clínica · Goiânia - GO</span>
+      <h1>Cuidar da mente é o <span class="ouro">primeiro passo</span> para uma vida mais leve</h1>
+      <p class="lead">Sou <strong>Cláudio Rogério</strong>, <strong>psicólogo clínico especialista em Psicopatologia</strong>. Ofereço um espaço seguro, ético e acolhedor para você compreender o que sente e construir novos caminhos.</p>
+      <p class="lead">Também atuo como <strong>palestrante</strong> e <strong>implementador da NR-1</strong>, levando saúde mental para dentro das empresas.</p>
+      <div class="crp">✦ CRP 09/3580 · Psicólogo Clínico</div>
+      <div class="hero-botoes">
+        <a href="https://wa.me/5562983219007?text=Ol%C3%A1%2C%20Cl%C3%A1udio!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-ouro">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.4z"/></svg>
+          Agendar consulta
+        </a>
+        <a href="#especialidades" class="btn btn-linha">Conheça o trabalho</a>
+      </div>
+    </div>
+    <div class="hero-wrap-foto revelar">
+      <div class="hero-foto">
+        <!-- Para usar uma foto: coloque "foto.jpg" na mesma pasta e descomente a linha abaixo -->
+        <!-- <img src="foto.jpg" alt="Psicólogo Cláudio Rogério"> -->
+        <span class="mono ouro">CR</span>
+        <small>Psicólogo Clínico</small>
+      </div>
+      <div class="selo"><strong>Psicopatologia</strong><span>Especialista</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Faixa de destaques -->
+<div class="faixa">
+  <div class="container">
+    <div class="item"><strong>CRP 09/3580</strong><span>Registro profissional</span></div>
+    <div class="item"><strong>Psicopatologia</strong><span>Especialização</span></div>
+    <div class="item"><strong>Palestrante</strong><span>Saúde mental e trabalho</span></div>
+    <div class="item"><strong>NR-1</strong><span>Riscos psicossociais</span></div>
+  </div>
+</div>
+
+<!-- Especialidades -->
+<section id="especialidades">
+  <div class="container">
+    <div class="centro revelar">
+      <span class="rotulo">Como posso te ajudar</span>
+      <h2 class="titulo-secao">Áreas de <span class="ouro">atuação</span></h2>
+      <div class="divisor"></div>
+      <p class="sub-secao">Um atendimento clínico fundamentado, que olha para a sua história com profundidade e respeito.</p>
+    </div>
+    <div class="grade">
+      <div class="card revelar">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+        <h3>Ansiedade e Depressão</h3>
+        <p>Acolhimento e tratamento para crises de ansiedade, preocupação excessiva, tristeza persistente e falta de energia.</p>
+        <a href="https://wa.me/5562983219007?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20para%20ansiedade%20e%20depress%C3%A3o." target="_blank" rel="noopener">Agendar consulta →</a>
+      </div>
+      <div class="card revelar">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Psicopatologia</h3>
+        <p>Compreensão aprofundada do sofrimento psíquico e de quadros como transtornos de humor, de personalidade e outros.</p>
+        <a href="https://wa.me/5562983219007?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta →</a>
+      </div>
+      <div class="card revelar">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></div>
+        <h3>Relacionamentos</h3>
+        <p>Apoio para conflitos afetivos, familiares e sociais, fortalecendo a comunicação e os limites saudáveis.</p>
+        <a href="https://wa.me/5562983219007?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta →</a>
+      </div>
+      <div class="card revelar">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8c2-2 5-2 7 0s5 2 7 0M5 16c2-2 5-2 7 0s5 2 7 0"/></svg></div>
+        <h3>Autoconhecimento</h3>
+        <p>Um processo para entender padrões, emoções e escolhas, desenvolvendo autoestima e equilíbrio emocional.</p>
+        <a href="https://wa.me/5562983219007?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta →</a>
+      </div>
+      <div class="card revelar">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <h3>Saúde Mental no Trabalho</h3>
+        <p>Estresse, esgotamento (burnout) e pressão profissional tratados com cuidado e estratégias práticas.</p>
+        <a href="https://wa.me/5562983219007?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta →</a>
+      </div>
+      <div class="card revelar">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18V8l8-5 8 5v10"/><path d="M9 21v-6h6v6"/><path d="M2 21h20"/></svg></div>
+        <h3>Palestras e Empresas</h3>
+        <p>Palestras e implementação da NR-1, com foco na gestão de riscos psicossociais e no bem-estar das equipes.</p>
+        <a href="#nr1">Saiba mais →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pilares -->
+<section class="pilares">
+  <div class="container">
+    <div class="centro revelar">
+      <span class="rotulo">Meu jeito de trabalhar</span>
+      <h2 class="titulo-secao">Os pilares do <span class="ouro">atendimento</span></h2>
+      <div class="divisor"></div>
+    </div>
+    <div class="grade">
+      <div class="pilar revelar">
+        <div class="num ouro">01</div>
+        <h3>Escuta qualificada</h3>
+        <p>Cada sessão é um espaço sem julgamentos, onde você pode falar com liberdade e ser verdadeiramente ouvido.</p>
+      </div>
+      <div class="pilar revelar">
+        <div class="num ouro">02</div>
+        <h3>Base científica</h3>
+        <p>A especialização em Psicopatologia garante um olhar técnico e preciso sobre o que você está vivendo.</p>
+      </div>
+      <div class="pilar revelar">
+        <div class="num ouro">03</div>
+        <h3>Sigilo e ética</h3>
+        <p>Atendimento conduzido com total confidencialidade, conforme o Código de Ética do Psicólogo.</p>
+      </div>
+    </div>
+    <div class="centro revelar" style="margin-top:50px">
+      <a href="https://wa.me/5562983219007?text=Ol%C3%A1%2C%20Cl%C3%A1udio!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-ouro">Agendar consulta</a>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-visual revelar">
+      <blockquote>Ninguém precisa atravessar as próprias dores sozinho.</blockquote>
+    </div>
+    <div class="revelar">
+      <span class="rotulo">Sobre mim</span>
+      <h2 class="titulo-secao">Prazer, sou <span class="ouro">Cláudio Rogério</span></h2>
+      <p>Sou <strong>psicólogo clínico</strong>, registrado no <strong>CRP 09/3580</strong>, com <strong>especialização em Psicopatologia</strong>. Meu trabalho é ajudar pessoas a compreenderem suas emoções, seus comportamentos e a origem do seu sofrimento.</p>
+      <p>Acredito que a terapia é uma parceria: juntos, construímos um caminho para que você recupere o equilíbrio e a qualidade de vida.</p>
+      <p>Além do consultório, atuo como <strong>palestrante</strong> e <strong>implementador da NR-1</strong>, apoiando empresas a cuidar da saúde mental dos seus colaboradores.</p>
+      <ul class="lista-formacao">
+        <li>Psicólogo Clínico — CRP 09/3580</li>
+        <li>Especialista em Psicopatologia</li>
+        <li>Palestrante em saúde mental</li>
+        <li>Implementador da NR-1 (riscos psicossociais)</li>
+      </ul>
+      <a href="https://wa.me/5562983219007?text=Ol%C3%A1%2C%20Cl%C3%A1udio!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-ouro">Agendar consulta</a>
+    </div>
+  </div>
+</section>
+
+<!-- NR-1 -->
+<section class="nr1" id="nr1">
+  <div class="container">
+    <div class="revelar">
+      <span class="rotulo">Para empresas</span>
+      <h2 class="titulo-secao">Palestras e implementação da <span class="ouro">NR-1</span></h2>
+      <p>A NR-1 passou a exigir que as empresas identifiquem e gerenciem os <strong style="color:var(--texto);font-weight:500">riscos psicossociais</strong> no ambiente de trabalho. Mais do que cumprir a norma, é uma oportunidade de cuidar das pessoas e melhorar resultados.</p>
+      <p>Ofereço apoio técnico na implementação e palestras que sensibilizam líderes e equipes.</p>
+      <a href="https://wa.me/5562983219007?text=Ol%C3%A1%2C%20Cl%C3%A1udio!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20palestras%20e%20implementa%C3%A7%C3%A3o%20da%20NR-1%20na%20minha%20empresa." target="_blank" rel="noopener" class="btn btn-ouro" style="margin-top:14px">Solicitar proposta</a>
+    </div>
+    <div class="nr1-lista revelar">
+      <div class="nr1-item"><div class="chk">✓</div><div><h4>Diagnóstico</h4><p>Mapeamento dos riscos psicossociais da empresa.</p></div></div>
+      <div class="nr1-item"><div class="chk">✓</div><div><h4>Plano de ação</h4><p>Medidas práticas de prevenção e acompanhamento.</p></div></div>
+      <div class="nr1-item"><div class="chk">✓</div><div><h4>Palestras</h4><p>Conscientização sobre saúde mental, estresse e burnout.</p></div></div>
+      <div class="nr1-item"><div class="chk">✓</div><div><h4>Treinamento de líderes</h4><p>Gestores preparados para acolher e prevenir.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="contato" id="contato">
+  <div class="container">
+    <div class="revelar">
+      <span class="rotulo">Contato</span>
+      <h2 class="titulo-secao">Agende seu <span class="ouro">atendimento</span></h2>
+      <p style="color:var(--texto-suave)">Dê o primeiro passo. Entre em contato pelo WhatsApp e tire suas dúvidas.</p>
+      <div class="info-lista">
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><small>Endereço</small><span>R. 3, 54 - St. Oeste, Goiânia - GO, 74115-050</span></div>
+        </div>
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><small>Telefone / WhatsApp</small><a href="https://wa.me/5562983219007" target="_blank" rel="noopener">(62) 98321-9007</a></div>
+        </div>
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><small>Horário</small><span>Segunda a sexta, das 8h às 20h<br><span style="color:var(--texto-suave);font-size:.9rem">Fechado aos sábados e domingos</span></span></div>
+        </div>
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></div>
+          <div><small>Instagram</small><a href="https://www.instagram.com/psicologoclaudiorogerio/" target="_blank" rel="noopener">@psicologoclaudiorogerio</a></div>
+        </div>
+      </div>
+      <a href="https://wa.me/5562983219007?text=Ol%C3%A1%2C%20Cl%C3%A1udio!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-ouro">Chamar no WhatsApp</a>
+    </div>
+    <div class="mapa revelar">
+      <iframe src="https://www.google.com/maps?q=R.+3,+54+-+St.+Oeste,+Goi%C3%A2nia+-+GO,+74115-050&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização do consultório"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA final -->
+<section class="cta-final">
+  <div class="container revelar">
+    <span class="rotulo">Seu bem-estar importa</span>
+    <h2>Você não precisa enfrentar tudo <span class="ouro">sozinho</span></h2>
+    <p>Atendimento ético, sigiloso e acolhedor no Setor Oeste, em Goiânia. Agende sua consulta e comece hoje a cuidar de você.</p>
+    <a href="https://wa.me/5562983219007?text=Ol%C3%A1%2C%20Cl%C3%A1udio!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-ouro">Agendar consulta</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600">Cláudio Rogério</strong> · Psicólogo Clínico · CRP 09/3580<br>
+      © <span id="ano"></span> Todos os direitos reservados.
+    </div>
+    <div class="redes">
+      <a href="https://www.instagram.com/psicologoclaudiorogerio/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      <a href="https://wa.me/5562983219007" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.4z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Botão flutuante WhatsApp -->
+<a class="wpp" href="https://wa.me/5562983219007?text=Ol%C3%A1%2C%20Cl%C3%A1udio!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.4z"/></svg>
+</a>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Menu mobile
+  const menuBtn = document.querySelector('.menu-btn');
+  const menu = document.querySelector('nav ul');
+  menuBtn.addEventListener('click', () => {
+    menu.classList.toggle('aberto');
+    menuBtn.classList.toggle('ativo');
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('aberto');
+    menuBtn.classList.remove('ativo');
+  }));
+
+  // Animação ao rolar
+  const obs = new IntersectionObserver(entradas => {
+    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.revelar').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
